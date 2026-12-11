@@ -180,3 +180,19 @@ div.stButton > button[kind="secondary"]:hover {
     line-height: 1.6;
     margin-top: 20px;
 }
+
+/* Memaksa teks menu navigasi sidebar & radio button tetap gelap (Slate) di semua mode browser */
+section[data-testid="stSidebar"] div[role="radiogroup"] label p,
+section[data-testid="stSidebar"] div[role="radiogroup"] label span,
+section[data-testid="stSidebar"] p,
+div[role="radiogroup"] label p {
+    color: #173F3A !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+}
+
+/* Memaksa teks judul & deskripsi kuesioner tetap gelap meski user memakai Dark Mode */
+.stApp p, .stApp label, .stApp span {
+    color: #34433F;
+}
+
