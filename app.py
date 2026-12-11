@@ -1,4 +1,164 @@
+import streamlit as st
+import pandas as pd
+import os
+from backend import (
+    load_and_train_pipeline,
+    diagnosis_gastritis_hybrid,
+    ATURAN_FAKTA_ANTARA,
+    BASIS_ATURAN_GASTRITIS
+)
+from visualization import (
+    plot_probabilitas_risiko,
+    plot_confusion_matrix_plotly,
+    plot_kurva_overfitting,
+    plot_feature_importance
+)
+
+st.set_page_config(
+    page_title="Sistem Klasifikasi Risiko Gejala Gastritis — UHO",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+def load_css(file_name="styles.css"):
+    if os.path.exists(file_name):
+        with open(file_name, "r", encoding="utf-8") as f:
+            st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
+
+load_css()
+
+@st.cache_resource
+def init_pipeline():
+    return load_and_train_pipeline(
+        csv_path="data_gastritis_uho.csv",
+        pkl_path="model_terbaik_gastritis.pkl"
+    )
+
+pipeline = init_pipeline()
+
+if "halaman" not in st.session_state:
+    st.session_state.halaman = "Beranda"
+if "hasil_skrining" not in st.session_state:
+    st.session_state.hasil_skrining = None
+if "input_terakhir" not in st.session_state:
+    st.session_state.input_terakhir = None
+
+def pindah_halaman(nama_hal):
+    st.session_state.halaman = nama_hal
+
+# Sidebar Navigasi
+with st.sidebar:
+    st.markdown(
+        "<div style='padding: 8px 0 18px 0; border-bottom: 1px solid #DCE9E1; margin-bottom: 18px;'>"
+        "<div style='font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #477C70; text-transform: uppercase;'>Universitas Halu Oleo</div>"
+        "<div style='font-family: Manrope, sans-serif; font-size: 18px; font-weight: 800; color: #173F3A; margin-top: 2px;'>Gastritis Risk AI</div>"
+        "<div style='font-size: 12px; color: #78847E; margin-top: 2px;'>Platform Klasifikasi & Inferensi Klinis</div>"
+        "</div>",
+        unsafe_allow_html=True
+    )
+
+    menu_opsi = [
+        "Beranda",
+        "Klasifikasi Mandiri",
+        "Hasil Analisis",
+        "Evaluasi Model",
+        "Basis Pengetahuan"
+    ]
+    pilihan = st.radio(
+        "Navigasi Utama",
+        menu_opsi,
+        index=menu_opsi.index(st.session_state.halaman)
+    )
+    if pilihan != st.session_state.halaman:
+        st.session_state.halaman = pilihan
+        st.rerun()
+
+    st.markdown("<hr style='border-color: #DCE9E1; margin: 22px 0;'>", unsafe_allow_html=True)
+    st.markdown(
+        f"<div style='background-color: #F6F5F0; border: 1px solid #DCE9E1; border-radius: 8px; padding: 12px 14px;'>"
+        f"<div style='font-size: 11px; font-weight: 700; color: #78847E; text-transform: uppercase;'>Model Klasifikasi Aktif</div>"
+        f"<div style='font-size: 13.5px; font-weight: 700; color: #173F3A; margin-top: 2px;'>{pipeline['nama_model_terbaik']}</div>"
+        f"<div style='font-size: 11.5px; color: #477C70; margin-top: 4px;'>Sampel Rantau: {pipeline['total_rantau']} Mahasiswa</div>"
+        f"</div>",
+        unsafe_allow_html=True
+    )
+
 # ==============================================================================
+# HALAMAN 1: BERANDA / OVERVIEW
+# ==============================================================================
+if st.session_state.halaman == "Beranda":
+    st.markdown(
+        "<div class='editorial-hero'>"
+        "<div class='editorial-kicker'>Universitas Halu Oleo • Digital Health Research Platform</div>"
+        "<h1 class='editorial-title'>Sistem Klasifikasi Risiko Gejala Gastritis Mahasiswa Rantau</h1>"
+        "<p class='editorial-lead'>Platform klasifikasi awal berbasis kecerdasan buatan hibrida yang mengintegrasikan pemodelan probabilistik Machine Learning (Naive Bayes & Decision Tree) dengan penalaran pakar Multi-Step Forward Chaining dan Certainty Factor.</p>"
+        "</div>",
+        unsafe_allow_html=True
+    )
+
+    col_intro, col_action = st.columns([7, 4], gap="large")
+    with col_intro:
+        st.markdown(
+            "<div class='clean-surface'>"
+            "<div class='surface-title'>Latar Belakang & Fokus Penelitian</div>"
+            "<p style='font-size: 14px; line-height: 1.7; color: #34433F;'>"
+            "Mahasiswa rantau di Universitas Halu Oleo memiliki kerentanan tinggi terhadap gangguan gastritis akibat perubahan pola makan mandiri, keterlambatan jadwal makan, konsumsi makanan iritatif, paparan kafein, beban stres akademik, serta penggunaan obat pereda nyeri (OAINS) tanpa pengawasan medis. "
+            "Sistem ini dirancang untuk memetakan tingkat risiko gejala secara objektif tanpa kebocoran data (<i>data leakage</i>) dan menghasilkan rekomendasi penanganan yang terkalibrasi.</p>"
+            "</div>",
+            unsafe_allow_html=True
+        )
+
+    with col_action:
+        st.markdown(
+            "<div class='clean-surface'>"
+            "<div class='surface-title'>Mulai Evaluasi Mandiri</div>"
+            "<div class='surface-caption'>Lengkapi 6 indikator riwayat medis dan kebiasaan harian untuk memperoleh klasifikasi risiko beserta rekomendasi pakar.</div>"
+            "</div>",
+            unsafe_allow_html=True
+        )
+        if st.button("Mulai Klasifikasi Mandiri", type="primary", use_container_width=True):
+            pindah_halaman("Klasifikasi Mandiri")
+            st.rerun()
+        if st.button("Lihat Evaluasi Model Penelitian", type="secondary", use_container_width=True):
+            pindah_halaman("Evaluasi Model")
+            st.rerun()
+
+    st.markdown("### Ringkasan Metodologi & Arsitektur Sistem")
+    m1, m2, m3 = st.columns(3, gap="medium")
+    with m1:
+        st.markdown(
+            "<div class='clean-surface'>"
+            "<div class='surface-title'>1. Pemodelan Klasifikasi ML</div>"
+            "<p style='font-size: 13.5px; line-height: 1.6; color: #34433F; margin:0;'>"
+            "Membandingkan <b>Gaussian Naive Bayes</b>, <b>Multinomial Naive Bayes</b>, dan <b>Decision Tree (Entropy)</b> menggunakan 6 fitur prediktor gaya hidup serta 5 indikator gejala klinis sebagai label target terpisah.</p>"
+            "</div>",
+            unsafe_allow_html=True
+        )
+    with m2:
+        st.markdown(
+            "<div class='clean-surface'>"
+            "<div class='surface-title'>2. Multi-Step Forward Chaining</div>"
+            "<p style='font-size: 13.5px; line-height: 1.6; color: #34433F; margin:0;'>"
+            "Penelusuran maju dua siklus: <b>Siklus 1</b> menurunkan 4 fakta antara etiologi (<i>Working Memory</i>) dan <b>Siklus 2</b> memadukan fakta antara dengan kelas prediksi ML untuk memicu 9 aturan pakar.</p>"
+            "</div>",
+            unsafe_allow_html=True
+        )
+    with m3:
+        st.markdown(
+            "<div class='clean-surface'>"
+            "<div class='surface-title'>3. Certainty Factor Terkalibrasi</div>"
+            "<p style='font-size: 13.5px; line-height: 1.6; color: #34433F; margin:0;'>"
+            "Menguantifikasi tingkat keyakinan rekomendasi pakar dengan menggabungkan bobot keyakinan pengguna (<i>CF User</i>), probabilitas model ML, dan bobot kepakaran klinis (<i>CF Pakar</i>).</p>"
+            "</div>",
+            unsafe_allow_html=True
+        )
+
+    st.markdown("### Ringkasan Dataset Penelitian (Mahasiswa Rantau UHO)")
+    d1, d2, d3, d4 = st.columns(4)
+    d1.metric("Responden Mentah", f"{pipeline['total_raw']} Data")
+    d2.metric("Sampel Rantau Bersih", f"{pipeline['total_rantau']} Mahasiswa")
+    d3.metric("Data Latih (80%)", f"{pipeline['n_train']} Sampel")
+    # ==============================================================================
 # HALAMAN 2: KLASIFIKASI MANDIRI (FORMULIR KUESIONER)
 # ==============================================================================
 elif st.session_state.halaman == "Klasifikasi Mandiri":
@@ -181,8 +341,7 @@ elif st.session_state.halaman == "Hasil Analisis":
                 f"<div style='background-color:#F6F5F0; border:1px solid #DCE9E1; border-left:4px solid #173F3A; border-radius:8px; padding:16px 20px; margin-bottom:12px;'>"
                 f"<div style='display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;'>"
                 f"<span style='font-weight:700; font-size:14.5px; color:#173F3A;'>[{a['id']}] {a['nama']}</span>"
-                                f"<span style='font-weight:700; font-size:14.5px; color:#173F3A;'>[{a['id']}] {a['nama']}</span>"
-                f"<span style='font-size:12px; font-weight:700; color:#477C70;'>CF Aturan: {a['cf_hasil']*100:.2f}% (CF Pakar: {a['cf_pakar']})</span>"
+                                f"<span style='font-size:12px; font-weight:700; color:#477C70;'>CF Aturan: {a['cf_hasil']*100:.2f}% (CF Pakar: {a['cf_pakar']})</span>"
                 f"</div>"
                 f"<p style='margin:8px 0 6px 0; font-size:13.5px; color:#34433F; line-height:1.6;'>{a['rekomendasi']}</p>"
                 f"<div style='font-size:11.5px; color:#78847E;'>Referensi Klinis: {a['referensi']}</div>"
@@ -195,6 +354,8 @@ elif st.session_state.halaman == "Hasil Analisis":
             pindah_halaman("Klasifikasi Mandiri")
             st.rerun()
 
+    ### `app.py` — Bagian 2B (Tempel langsung di bawah Bagian 2A)
+```python
 # ==============================================================================
 # HALAMAN 4: EVALUASI MODEL PENELITIAN
 # ==============================================================================
@@ -302,3 +463,4 @@ elif st.session_state.halaman == "Basis Pengetahuan":
         st.code(pipeline['aturan_dt_teks'], language="text")
 
 
+    d4.metric("Data Uji (20%)", f"{pipeline['n_test']} Sampel")
