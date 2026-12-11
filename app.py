@@ -354,8 +354,7 @@ elif st.session_state.halaman == "Hasil Analisis":
             pindah_halaman("Klasifikasi Mandiri")
             st.rerun()
 
-    ### `app.py` — Bagian 2B (Tempel langsung di bawah Bagian 2A)
-```python
+    
 # ==============================================================================
 # HALAMAN 4: EVALUASI MODEL PENELITIAN
 # ==============================================================================
