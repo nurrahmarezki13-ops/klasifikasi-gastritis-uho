@@ -1,0 +1,182 @@
+@import url('https://googleapis.com');
+
+/* Sembunyikan elemen branding default Streamlit */
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+header[data-testid="stHeader"] {background-color: transparent;}
+
+/* Latar belakang utama Warm Ivory */
+.stApp {
+    background-color: #F6F5F0 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    color: #34433F !important;
+}
+
+/* Tipografi Heading */
+h1, h2, h3, h4 {
+    font-family: 'Manrope', sans-serif !important;
+    color: #173F3A !important;
+    letter-spacing: -0.02em;
+}
+
+/* Sidebar Navigasi */
+section[data-testid="stSidebar"] {
+    background-color: #FFFFFF !important;
+    border-right: 1px solid #DCE9E1 !important;
+}
+section[data-testid="stSidebar"] .stRadio > label {
+    font-weight: 700 !important;
+    color: #173F3A !important;
+    font-size: 13px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* Banner Editorial Utama */
+.editorial-hero {
+    background-color: #173F3A;
+    color: #FFFFFF;
+    padding: 32px 36px;
+    border-radius: 12px;
+    border-bottom: 4px solid #477C70;
+    margin-bottom: 24px;
+}
+.editorial-kicker {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #DCE9E1;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.editorial-title {
+    font-family: 'Manrope', sans-serif !important;
+    font-size: 26px !important;
+    font-weight: 800 !important;
+    color: #FFFFFF !important;
+    line-height: 1.25 !important;
+    margin: 0 0 12px 0 !important;
+}
+.editorial-lead {
+    font-size: 14.5px;
+    color: #DCE9E1;
+    line-height: 1.65;
+    max-width: 820px;
+    margin: 0;
+}
+
+/* Container Konten Bersih */
+.clean-surface {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE9E1;
+    border-radius: 10px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 8px rgba(23, 63, 58, 0.03);
+    margin-bottom: 18px;
+}
+.surface-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #173F3A;
+    margin: 0 0 6px 0;
+}
+.surface-caption {
+    font-size: 13px;
+    color: #78847E;
+    margin: 0 0 18px 0;
+    line-height: 1.5;
+}
+
+/* Styling Custom st.metric */
+div[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE9E1;
+    border-radius: 10px;
+    padding: 16px 20px;
+    box-shadow: 0 1px 4px rgba(23, 63, 58, 0.03);
+}
+div[data-testid="stMetric"] label {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: #78847E !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+div[data-testid="stMetric"] div[data-testid="stMetricValue"] {
+    font-family: 'Manrope', sans-serif !important;
+    font-size: 26px !important;
+    font-weight: 800 !important;
+    color: #173F3A !important;
+}
+
+/* Tombol Utama */
+div.stButton > button[kind="primary"] {
+    background-color: #173F3A !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 12px 24px !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    transition: background-color 0.2s ease !important;
+}
+div.stButton > button[kind="primary"]:hover {
+    background-color: #477C70 !important;
+}
+
+/* Tombol Sekunder */
+div.stButton > button[kind="secondary"] {
+    background-color: #FFFFFF !important;
+    color: #173F3A !important;
+    border: 1px solid #477C70 !important;
+    border-radius: 8px !important;
+    padding: 10px 20px !important;
+    font-weight: 600 !important;
+    font-size: 13.5px !important;
+}
+div.stButton > button[kind="secondary"]:hover {
+    background-color: #DCE9E1 !important;
+}
+
+/* Badge Status Risiko */
+.risk-banner-low {
+    background-color: #EAF5EE;
+    border: 1px solid #B7DEC5;
+    border-left: 5px solid #2E7D5B;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+}
+.risk-banner-med {
+    background-color: #FDF6E9;
+    border: 1px solid #EED6A8;
+    border-left: 5px solid #B87A1E;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+}
+.risk-banner-high {
+    background-color: #FBECEB;
+    border: 1px solid #EBC1BE;
+    border-left: 5px solid #B23A32;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+}
+
+/* Kotak Disclaimer Akademik & Medis */
+.medical-notice {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE9E1;
+    border-left: 4px solid #D99A72;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 12.5px;
+    color: #34433F;
+    line-height: 1.6;
+    margin-top: 20px;
+}
