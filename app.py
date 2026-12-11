@@ -229,8 +229,8 @@ elif st.session_state.halaman == "Klasifikasi Mandiri":
                 options=[
                     "0 - Tidak Pernah / Jarang",
                     "1 - Kadang-kadang",
-                    "2 - Sering (Menjadi kebiasaan saat sakit)",
-                    "3 - Sangat Sering"
+                    "2 - Sering (Menjadi kebiasaan saat sakit)"
+                   
                 ],
                 index=0,
                 help="Frekuensi mengonsumsi obat pereda nyeri seperti Asam Mefenamat atau Ibuprofen tanpa resep dokter."
@@ -462,4 +462,4 @@ elif st.session_state.halaman == "Basis Pengetahuan":
         st.code(pipeline['aturan_dt_teks'], language="text")
 
 
-    d4.metric("Data Uji (20%)", f"{pipeline['n_test']} Sampel")
+   
